@@ -203,24 +203,26 @@
       padding-bottom: 0.1rem;
     }
 
-    /* Noticeably larger, color-matched button with clean side breathing room */
+    /* Balanced pill button: text can never overflow border on any screen size */
     .card-cta {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-family: var(--font-sans);
-      font-size: clamp(0.84rem, 2.2vw, 1rem);
+      font-size: clamp(0.8rem, 2vw, 0.95rem);
       font-weight: 600;
+      line-height: 1.15;
       color: var(--btn-ink, var(--cream-text));
       background-color: var(--btn-bg, var(--depth));
       border: 1.5px solid var(--ink);
       border-radius: 999px;
-      padding: 0.55rem 1.2rem;
-      max-width: 90%;
+      padding: 0.48rem 1.05rem;
+      max-width: 94%;
       margin-bottom: 0.1rem;
       text-decoration: none;
+      text-align: center;
       cursor: pointer;
-      white-space: nowrap;
+      white-space: normal;
       flex-shrink: 0;
       transition: transform 0.12s ease, opacity 0.15s ease;
     }
@@ -231,7 +233,7 @@
     }
 
     /* Slightly tighter padding on very small phones */
-    @media (max-width: 420px) {
+    @media (max-width: 480px) {
       body {
         padding: 1.5rem 0.6rem 3rem;
       }
@@ -244,19 +246,20 @@
         padding: 0.45rem;
       }
       .card-back {
-        padding: 0.55rem 0.45rem 0.45rem;
+        padding: 0.55rem 0.4rem 0.45rem;
         gap: 0.3rem;
       }
       .back-desc {
         font-size: 0.78rem;
-        line-height: 1.22;
-        margin-top: 0.15rem;
+        line-height: 1.2;
+        margin-top: 0.1rem;
         -webkit-line-clamp: 4;
       }
       .card-cta {
-        font-size: 0.78rem;
-        padding: 0.4rem 0.85rem;
-        max-width: 90%;
+        font-size: 0.7rem;
+        line-height: 1.12;
+        padding: 0.32rem 0.62rem;
+        max-width: 96%;
       }
     }
 
