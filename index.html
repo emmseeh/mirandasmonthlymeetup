@@ -203,20 +203,20 @@
       padding-bottom: 0.1rem;
     }
 
-    /* Narrower, color-matched button with clean side breathing room */
+    /* Goldilocks size: balanced padding and clean breathing room on the sides */
     .card-cta {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-family: var(--font-sans);
-      font-size: clamp(0.76rem, 1.9vw, 0.92rem);
+      font-size: clamp(0.79rem, 2vw, 0.95rem);
       font-weight: 600;
       color: var(--btn-ink, var(--cream-text));
       background-color: var(--btn-bg, var(--depth));
       border: 1.5px solid var(--ink);
       border-radius: 999px;
-      padding: 0.42rem 0.9rem;
-      max-width: 90%;
+      padding: 0.46rem 1rem;
+      max-width: 92%;
       margin-bottom: 0.1rem;
       text-decoration: none;
       cursor: pointer;
@@ -224,7 +224,7 @@
       flex-shrink: 0;
       transition: transform 0.12s ease, opacity 0.15s ease;
     }
-
+    
     .card-cta:hover {
       opacity: 0.9;
       transform: translateY(-1px);
