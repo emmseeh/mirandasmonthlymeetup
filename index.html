@@ -718,4 +718,248 @@
         title: "Fireside Flicks",
         bg: "#e96fba", // Pulse Pink
         ink: "#0b131b",
-        when:
+        when: "Saturday, Aug 21, 2027 · ~7:45 PM (dusk, tentative)",
+        where: AT_HOME,
+        bring: "A lawn chair or blanket (and bug spray if you like).",
+        know: "Free · Movie pick posted closer to August. Rain backup: indoors.",
+        summary: "Outdoor projector movie night and a bonfire in the backyard.",
+        description:
+          "Settle in for a cozy end-of-summer backyard hangout with an outdoor projector movie and a bonfire. Bring a lawn chair or blanket (and bug spray if you like), grab a seat by the fire, and drop in for half the movie or stay until the credits roll.",
+        rsvpUrl: ""
+      },
+      {
+        id: "september",
+        month: "September",
+        title: "Backyard Olympics",
+        bg: "#8a7b23", // Mossy Olive / Chartreuse
+        ink: "#fbf6ec",
+        when: "Saturday, Sep 18, 2027 · 3:00–6:30 PM (tentative)",
+        where: AT_HOME,
+        bring: "A partner & a team name (or come solo and we’ll pair you up!).",
+        know: "Free · Game-centric, no beer required.",
+        summary: "Pick a partner for the Ultimate Tournament of Champions.",
+        description:
+          "Pick a partner and participate in the Ultimate Tournament of Champions—a silly, low-stakes backyard showdown featuring Cornhole, Flip Cup, Beer (optional) Pong, and other classic tailgate games (no beer required!). We’ll need teams and team names, so start brainstorming now, or show up solo and we’ll pair you up on the spot.",
+        rsvpUrl: ""
+      },
+      {
+        id: "october",
+        month: "October",
+        title: "Gourd Vibes Only",
+        bg: "#0f463b", // Depth (Dark Moody Teal)
+        ink: "#fbf6ec",
+        when: "Saturday, Oct 16, 2027 · 1:00–3:30 PM (tentative)",
+        where: "Local park pavilion (exact park TBD)",
+        bring: "Your own pumpkin (paint, markers & stickers provided).",
+        know: "Kid-friendly · Mess-free, no carving required.",
+        summary: "Fall afternoon decorating pumpkins at the park.",
+        description:
+          "A festive, low-effort fall afternoon at the park decorating pumpkins with paint, markers, and stickers. No carving mess required—all decorating supplies will be provided, just bring your own pumpkin. Super easy and kid-friendly.",
+        rsvpUrl: ""
+      },
+      {
+        id: "november",
+        month: "November",
+        title: "Shop Small Crawl",
+        bg: "#94144e", // Pink-Cranberry
+        ink: "#fbf6ec",
+        when: "Saturday, Nov 20, 2027 · 10:30 AM–1:30 PM (tentative)",
+        where: "Walkable local neighborhood (route TBD)",
+        bring: "Comfy shoes and a tote bag if you plan to shop.",
+        know: "Zero pressure to buy anything—window shopping is encouraged.",
+        summary: "Early holiday shopping at local boutiques.",
+        description:
+          "Knock out early holiday shopping before the December chaos hits. I’ll curate a list of local shops, map out the route, and share estimated stop times so you can join wherever and whenever works for you. If you have a favorite local spot you want included, let me know! Zero pressure to buy anything; window shopping is encouraged.",
+        rsvpUrl: ""
+      },
+      {
+        id: "december",
+        month: "December",
+        title: "Frost & Swap",
+        bg: "#fa631a", // Ember Orange
+        ink: "#0b131b",
+        when: "Saturday, Dec 11, 2027 · 2:00–5:00 PM (tentative)",
+        where: AT_HOME,
+        bring: "A batch of cookies for the swap.",
+        know: "Sugar cookies, frosting, sprinkles & takeout tins provided.",
+        summary: "Cookie swap and sugar cookie decorating.",
+        description:
+          "Bring a batch of cookies for the cookie swap, and we’ll have sugar cookies, frosting, and sprinkles ready to decorate together. Trade a few favorites, decorate a couple of cookies, and head home with a tin full of treats before everyone scatters for the holidays.",
+        rsvpUrl: ""
+      }
+    ];
+
+    const BONUS_EVENTS = [
+      {
+        id: "molly-10th",
+        month: "February · Bonus",
+        title: "Molly’s 10th Birthday Tour",
+        bg: "#f4ebd9", // Distinct warm sandstone (not used in the 12-month grid)
+        ink: "#0b131b",
+        when: "Saturday, Feb 13, 2027 · Daytime (stop times TBD)",
+        where: "Pet stores, park & scenic drive around Nashville",
+        bring: "Your dog (if leashed & friendly) or just yourself!",
+        know: "Separate from February’s Closet Refresh. Join for any single stop.",
+        summary:
+          "Pet store stops, a walk, a drive, and park time for my fluffy sweet dog.",
+        description:
+          "Turning 10 is a big milestone, so Molly is getting spoiled all day with her favorite things: a couple of pet store stops, a walk, a scenic drive, and plenty of park time. Completely separate from February’s Closet Refresh—come join for any single stop if you love a fluffy sweet Golden Retriever!",
+        rsvpUrl: ""
+      }
+    ];
+
+    const ALL_EVENTS = [...EVENTS, ...BONUS_EVENTS];
+
+    const calendarGrid = document.getElementById("calendarGrid");
+    const bonusGrid = document.getElementById("bonusGrid");
+    const modalOverlay = document.getElementById("modalOverlay");
+    const modalClose = document.getElementById("modalClose");
+    const modalMonth = document.getElementById("modalMonth");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDescription = document.getElementById("modalDescription");
+    const modalWhen = document.getElementById("modalWhen");
+    const modalWhere = document.getElementById("modalWhere");
+    const modalBring = document.getElementById("modalBring");
+    const modalKnow = document.getElementById("modalKnow");
+    const btnRsvp = document.getElementById("btnRsvp");
+
+    function renderCalendar() {
+      calendarGrid.innerHTML = "";
+      EVENTS.forEach((ev) => {
+        const scene = document.createElement("div");
+        scene.className = "card-scene";
+        scene.setAttribute("role", "button");
+        scene.setAttribute("tabindex", "0");
+        scene.setAttribute("aria-label", `${ev.month}: ${ev.title}. Click to flip.`);
+
+        scene.innerHTML = `
+          <div class="card-inner">
+            <div class="card-face card-front" style="--card-bg: ${ev.bg}; --card-ink: ${ev.ink};">
+              <div class="month-title">${ev.month}</div>
+              <div class="event-name-front">${ev.title}</div>
+            </div>
+            <div class="card-face card-back">
+              <div class="back-desc">${ev.summary}</div>
+              <button type="button" class="card-cta" data-id="${ev.id}" style="--btn-bg: ${ev.bg}; --btn-ink: ${ev.ink};">See Details &amp; RSVP</button>
+            </div>
+          </div>
+        `;
+
+        scene.addEventListener("click", (e) => {
+          const cta = e.target.closest(".card-cta");
+          if (cta) {
+            e.stopPropagation();
+            openModal(ev.id);
+            return;
+          }
+          scene.classList.toggle("is-flipped");
+        });
+
+        scene.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            scene.classList.toggle("is-flipped");
+          }
+        });
+
+        calendarGrid.appendChild(scene);
+      });
+    }
+
+    function renderBonus() {
+      bonusGrid.innerHTML = "";
+      BONUS_EVENTS.forEach((ev) => {
+        const card = document.createElement("article");
+        card.className = "bonus-card";
+        card.style.backgroundColor = ev.bg;
+        card.style.color = ev.ink;
+
+        card.innerHTML = `
+          <div>
+            <div class="bonus-month">${ev.month}</div>
+            <h3 class="bonus-title">${ev.title}</h3>
+            <p class="bonus-desc">${ev.summary}</p>
+          </div>
+          <button type="button" class="card-cta" data-id="${ev.id}">See Details &amp; RSVP</button>
+        `;
+
+        card.addEventListener("click", () => openModal(ev.id));
+        bonusGrid.appendChild(card);
+      });
+
+      const placeholder = document.createElement("div");
+      placeholder.className = "bonus-card placeholder";
+      placeholder.innerHTML = `
+        <div>
+          <div class="bonus-title" style="font-size: 1.6rem;">More to come</div>
+          <p class="bonus-desc">Extra hangs and pop-ups will show up here throughout the year.</p>
+        </div>
+      `;
+      bonusGrid.appendChild(placeholder);
+    }
+
+    function safeSetHash(hash) {
+      if (window.location.protocol !== "file:") {
+        try {
+          history.replaceState(null, "", hash || window.location.pathname + window.location.search);
+        } catch (err) {
+          // Ignore security errors on restricted origins
+        }
+      }
+    }
+
+    function openModal(id) {
+      const ev = ALL_EVENTS.find((item) => item.id === id);
+      if (!ev) return;
+
+      modalMonth.textContent = ev.month;
+      modalTitle.textContent = ev.title;
+      modalDescription.textContent = ev.description;
+      modalWhen.textContent = ev.when;
+      modalWhere.textContent = ev.where;
+      modalBring.textContent = ev.bring;
+      modalKnow.textContent = ev.know;
+
+      if (ev.rsvpUrl) {
+        btnRsvp.href = ev.rsvpUrl;
+        btnRsvp.textContent = "RSVP on Paperless Post";
+        btnRsvp.classList.remove("is-disabled");
+        btnRsvp.removeAttribute("aria-disabled");
+      } else {
+        btnRsvp.href = "#";
+        btnRsvp.textContent = "RSVP Coming Soon";
+        btnRsvp.classList.add("is-disabled");
+        btnRsvp.setAttribute("aria-disabled", "true");
+      }
+
+      modalOverlay.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+      safeSetHash(`#${ev.id}`);
+    }
+
+    function closeModal() {
+      modalOverlay.classList.remove("is-open");
+      document.body.style.overflow = "";
+      safeSetHash("");
+    }
+
+    modalClose.addEventListener("click", closeModal);
+    modalOverlay.addEventListener("click", (e) => {
+      if (e.target === modalOverlay) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modalOverlay.classList.contains("is-open")) {
+        closeModal();
+      }
+    });
+
+    renderCalendar();
+    renderBonus();
+
+    const initialHash = window.location.hash.replace("#", "");
+    if (initialHash && ALL_EVENTS.some((e) => e.id === initialHash)) {
+      openModal(initialHash);
+    }
+  </script>
+</body>
+</html>
