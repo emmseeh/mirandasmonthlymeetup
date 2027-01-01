@@ -408,3 +408,558 @@
       color: var(--ink);
       font-family: var(--font-sans);
       font-size: 2rem;
+      font-weight: 400;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 2px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .modal-close:hover {
+      background-color: #e5d0ab;
+      border-color: var(--ink);
+    }
+
+    .modal-month {
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--depth);
+      margin-bottom: 0.25rem;
+    }
+
+    .modal-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.1rem, 5.2vw, 2.85rem);
+      line-height: 1.03;
+      color: var(--ink);
+      padding-right: 2.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    /* Description comes BEFORE When & Where */
+    .modal-body {
+      font-size: 1.08rem;
+      line-height: 1.55;
+      margin-bottom: 1.25rem;
+      color: var(--ink);
+    }
+
+    .modal-meta {
+      background-color: var(--canvas);
+      border: var(--border-w) solid var(--ink);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.4rem;
+      display: grid;
+      gap: 0.7rem;
+      font-size: 1rem;
+    }
+
+    .meta-row {
+      display: grid;
+      grid-template-columns: 118px 1fr;
+      gap: 0.5rem;
+      align-items: baseline;
+    }
+
+    @media (max-width: 460px) {
+      .meta-row {
+        grid-template-columns: 1fr;
+        gap: 0.1rem;
+      }
+    }
+
+    .meta-label {
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--depth);
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    .btn-action {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 999px;
+      padding: 0.72rem 1.4rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn-action:active:not(.is-disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--depth);
+      color: var(--cream-text);
+      border: 1.5px solid var(--depth);
+    }
+
+    .btn-primary:hover {
+      background-color: #145b4d;
+      border-color: #145b4d;
+    }
+
+    .btn-primary.is-disabled {
+      background-color: rgba(11, 19, 27, 0.14);
+      border-color: transparent;
+      color: rgba(11, 19, 27, 0.58);
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .modal-footnote {
+      font-size: 0.88rem;
+      color: var(--ink);
+      opacity: 0.72;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Miranda’s Monthly Meetup</h1>
+      <p class="subtitle">
+        My two words for 2027 are <strong>community</strong> and <strong>whimsy</strong>—so I’m putting them together by hosting one fun, low-commitment get-together every month. I tried to mix things up so there’s something for everyone, and most months you can pop in for 30 minutes or stay the whole time.
+      </p>
+      <p class="subtitle-tip">
+        Tap any card to flip it, then hit “See Details &amp; RSVP” for the scoop.
+      </p>
+    </header>
+
+    <main>
+      <!-- 12-Month Square Grid -->
+      <section class="calendar-grid" id="calendarGrid" aria-label="2027 Monthly Events"></section>
+
+      <!-- Bonus Events Section -->
+      <section aria-labelledby="bonusHeading">
+        <div class="section-header">
+          <h2 id="bonusHeading">Bonus Events</h2>
+        </div>
+        <div class="bonus-grid" id="bonusGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Event Detail Modal -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose" aria-label="Close details">&times;</button>
+      <div class="modal-month" id="modalMonth"></div>
+      <h3 class="modal-title" id="modalTitle"></h3>
+
+      <p class="modal-body" id="modalDescription"></p>
+
+      <div class="modal-meta">
+        <div class="meta-row">
+          <span class="meta-label">When</span>
+          <span id="modalWhen"></span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Where</span>
+          <span id="modalWhere"></span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Bring</span>
+          <span id="modalBring"></span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Good to know</span>
+          <span id="modalKnow"></span>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <a class="btn-action btn-primary" id="btnRsvp" href="#" target="_blank" rel="noopener noreferrer">
+          RSVP Coming Soon
+        </a>
+      </div>
+
+      <p class="modal-footnote">
+        More details and exact dates will be updated here and on Paperless Post as this month gets closer.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const AT_HOME = "Miranda’s place in East Nashville (text me for the address)";
+
+    // To activate a month's RSVP button, paste your Paperless Post invite URL into `rsvpUrl: "https://..."`
+    const EVENTS = [
+      {
+        id: "january",
+        month: "January",
+        title: "Goals & Glue Sticks",
+        bg: "#94144e", // Pink-Cranberry
+        ink: "#fbf6ec",
+        when: "Saturday, Jan 16, 2027 · 2:00–5:00 PM (tentative)",
+        where: AT_HOME,
+        bring: "Old magazines if you have them (optional—supplies & snacks provided).",
+        know: "Free · Drop in for 30 minutes or stay the whole time.",
+        summary: "Set the mood for 2027 with New Year’s crafts and snacks.",
+        description:
+          "Kick off the new year with a cozy, creative afternoon of arts and crafts. Whether you want to build a vision board, design a 2027 bingo card, make a punch card, or just write out your goals for the year, come set the mood however you like. Poster boards, magazines, scissors, glue sticks, markers, and snacks will be waiting—drop in for 30 minutes or stay the whole time.",
+        rsvpUrl: ""
+      },
+      {
+        id: "february",
+        month: "February",
+        title: "The Closet Refresh",
+        bg: "#8ca5ee", // Horizon Blue
+        ink: "#0b131b",
+        when: "Saturday, Feb 20, 2027 · 1:00–4:00 PM (tentative)",
+        where: AT_HOME,
+        bring: "2–3 gently loved accessories, bags, jewelry, home goods, or beauty finds.",
+        know: "Free · Sizing-inclusive (no clothes required). Leftovers donated.",
+        summary: "Swap accessories, bags, jewelry, home goods, and beauty finds.",
+        description:
+          "Give the things you never reach for a second life. Bring a few gently loved accessories, bags, jewelry, home goods, or beauty finds (sizing-inclusive—no clothes required!) to swap and browse. Zero pressure to bring a ton; even two or three items works great. Anything unclaimed at the end gets donated locally.",
+        rsvpUrl: ""
+      },
+      {
+        id: "march",
+        month: "March",
+        title: "Miranda’s Birthday Extravaganza",
+        bg: "#e96fba", // Pulse Pink
+        ink: "#0b131b",
+        when: "Saturday, Mar 27, 2027 · Time TBD",
+        where: "Around Nashville (TBD)",
+        bring: "Just yourself!",
+        know: "Something fun is in the works—full plan coming soon.",
+        summary: "Starting my new year off right—something fun is in the works!",
+        description:
+          "Come celebrate starting a new trip around the sun! The exact itinerary is still in the works, so check back soon for the full plan.",
+        rsvpUrl: ""
+      },
+      {
+        id: "april",
+        month: "April",
+        title: "Pasta Bar",
+        bg: "#8a7b23", // Mossy Olive / Chartreuse
+        ink: "#fbf6ec",
+        when: "Saturday, Apr 17, 2027 · 5:30–8:00 PM (tentative)",
+        where: AT_HOME,
+        bring: "A jar (or homemade batch) of sauce or favorite topping + leftover container.",
+        know: "Pasta shapes (including gluten-free & dairy-free) provided.",
+        summary: "Bring a sauce or topping to share. Pasta provided.",
+        description:
+          "Come hungry and leave with leftovers. Everyone brings a jar (or homemade batch) of their favorite pasta sauce or topping to share, and plenty of pasta shapes (including gluten-free and dairy-free options) will be provided. Mix and match your own bowl, try a few combinations, and bring a container if you want to pack up extra to take home.",
+        rsvpUrl: ""
+      },
+      {
+        id: "may",
+        month: "May",
+        title: "Roll Call",
+        bg: "#0f463b", // Depth (Dark Moody Teal)
+        ink: "#fbf6ec",
+        when: "Saturday, May 15, 2027 · Afternoon session (time TBD)",
+        where: "Local roller rink, Nashville (indoors)",
+        bring: "Long socks if you’re renting skates.",
+        know: "Skate rental paid at the door · Totally fine to just hang rinkside.",
+        summary: "Old-school skating rink night. Lace up or hang out rinkside.",
+        description:
+          "An old-school roller skating rink night—nostalgia guaranteed. Rent a pair of skates and hit the floor for a few laps, or just hang out rinkside and catch up. Bring long socks if you’re renting skates!",
+        rsvpUrl: ""
+      },
+      {
+        id: "june",
+        month: "June",
+        title: "Not Your Average Book Club",
+        bg: "#fa631a", // Ember Orange
+        ink: "#0b131b",
+        when: "Saturday, Jun 19, 2027 · 2:00–4:30 PM (tentative)",
+        where: AT_HOME,
+        bring: "One book you’ve already read and loved to swap.",
+        know: "Free · No assigned reading, no homework, all genres welcome.",
+        summary: "Bring a book you loved, give a 2-minute pitch, and swap reads.",
+        description:
+          "No assigned reading, no homework, and no pressure. Bring one book you’ve already read and loved, give a quick two-minute pitch on why someone else should pick it up, and walk away with a brand-new read. Any genre counts—and if you forget a book, come anyway and leave with a great recommendation list.",
+        rsvpUrl: ""
+      },
+      {
+        id: "july",
+        month: "July",
+        title: "Board Game Bonanza",
+        bg: "#8ca5ee", // Horizon Blue
+        ink: "#0b131b",
+        when: "Saturday, Jul 17, 2027 · 6:00–9:30 PM (tentative)",
+        where: AT_HOME,
+        bring: "A favorite board or card game to share (optional).",
+        know: "Free · Indoors in the AC. Drop in for a single round or stay all night.",
+        summary: "Board and card games indoors in the AC.",
+        description:
+          "Beat the July heat indoors with the AC cranked up. No puzzles, no fluff—we’ll play a variety of board and card games together as a group so you can jump in for a single round or stay all night. Feel free to bring a favorite game to share!",
+        rsvpUrl: ""
+      },
+      {
+        id: "august",
+        month: "August",
+        title: "Fireside Flicks",
+        bg: "#e96fba", // Pulse Pink
+        ink: "#0b131b",
+        when: "Saturday, Aug 21, 2027 · ~7:45 PM (dusk, tentative)",
+        where: AT_HOME,
+        bring: "A lawn chair or blanket (and bug spray if you like).",
+        know: "Free · Movie pick posted closer to August. Rain backup: indoors.",
+        summary: "Outdoor projector movie night and a bonfire in the backyard.",
+        description:
+          "Settle in for a cozy end-of-summer backyard hangout with an outdoor projector movie and a bonfire. Bring a lawn chair or blanket (and bug spray if you like), grab a seat by the fire, and drop in for half the movie or stay until the credits roll.",
+        rsvpUrl: ""
+      },
+      {
+        id: "september",
+        month: "September",
+        title: "Backyard Olympics",
+        bg: "#8a7b23", // Mossy Olive / Chartreuse
+        ink: "#fbf6ec",
+        when: "Saturday, Sep 18, 2027 · 3:00–6:30 PM (tentative)",
+        where: AT_HOME,
+        bring: "A partner & a team name (or come solo and we’ll pair you up!).",
+        know: "Free · Game-centric, no beer required.",
+        summary: "Pick a partner for the Ultimate Tournament of Champions.",
+        description:
+          "Pick a partner and participate in the Ultimate Tournament of Champions—a silly, low-stakes backyard showdown featuring Cornhole, Flip Cup, Beer (optional) Pong, and other classic tailgate games (no beer required!). We’ll need teams and team names, so start brainstorming now, or show up solo and we’ll pair you up on the spot.",
+        rsvpUrl: ""
+      },
+      {
+        id: "october",
+        month: "October",
+        title: "Gourd Vibes Only",
+        bg: "#0f463b", // Depth (Dark Moody Teal)
+        ink: "#fbf6ec",
+        when: "Saturday, Oct 16, 2027 · 1:00–3:30 PM (tentative)",
+        where: "Local park pavilion (exact park TBD)",
+        bring: "Your own pumpkin (paint, markers & stickers provided).",
+        know: "Kid-friendly · Mess-free, no carving required.",
+        summary: "Fall afternoon decorating pumpkins at the park.",
+        description:
+          "A festive, low-effort fall afternoon at the park decorating pumpkins with paint, markers, and stickers. No carving mess required—all decorating supplies will be provided, just bring your own pumpkin. Super easy and kid-friendly.",
+        rsvpUrl: ""
+      },
+      {
+        id: "november",
+        month: "November",
+        title: "Shop Small Crawl",
+        bg: "#94144e", // Pink-Cranberry
+        ink: "#fbf6ec",
+        when: "Saturday, Nov 20, 2027 · 10:30 AM–1:30 PM (tentative)",
+        where: "Walkable local neighborhood (route TBD)",
+        bring: "Comfy shoes and a tote bag if you plan to shop.",
+        know: "Zero pressure to buy anything—window shopping is encouraged.",
+        summary: "Early holiday shopping at local boutiques.",
+        description:
+          "Knock out early holiday shopping before the December chaos hits. I’ll curate a list of local shops, map out the route, and share estimated stop times so you can join wherever and whenever works for you. If you have a favorite local spot you want included, let me know! Zero pressure to buy anything; window shopping is encouraged.",
+        rsvpUrl: ""
+      },
+      {
+        id: "december",
+        month: "December",
+        title: "Frost & Swap",
+        bg: "#fa631a", // Ember Orange
+        ink: "#0b131b",
+        when: "Saturday, Dec 11, 2027 · 2:00–5:00 PM (tentative)",
+        where: AT_HOME,
+        bring: "A batch of cookies for the swap.",
+        know: "Sugar cookies, frosting, sprinkles & takeout tins provided.",
+        summary: "Cookie swap and sugar cookie decorating.",
+        description:
+          "Bring a batch of cookies for the cookie swap, and we’ll have sugar cookies, frosting, and sprinkles ready to decorate together. Trade a few favorites, decorate a couple of cookies, and head home with a tin full of treats before everyone scatters for the holidays.",
+        rsvpUrl: ""
+      }
+    ];
+
+    const BONUS_EVENTS = [
+      {
+        id: "molly-10th",
+        month: "February · Bonus",
+        title: "Molly’s 10th Birthday Tour",
+        bg: "#f4ebd9", // Distinct warm sandstone (not used in the 12-month grid)
+        ink: "#0b131b",
+        when: "Saturday, Feb 13, 2027 · Daytime (stop times TBD)",
+        where: "Pet stores, park & scenic drive around Nashville",
+        bring: "Your dog (if leashed & friendly) or just yourself!",
+        know: "Separate from February’s Closet Refresh. Join for any single stop.",
+        summary:
+          "Pet store stops, a walk, a drive, and park time for my fluffy sweet dog.",
+        description:
+          "Turning 10 is a big milestone, so Molly is getting spoiled all day with her favorite things: a couple of pet store stops, a walk, a scenic drive, and plenty of park time. Completely separate from February’s Closet Refresh—come join for any single stop if you love a fluffy sweet Golden Retriever!",
+        rsvpUrl: ""
+      }
+    ];
+
+    const ALL_EVENTS = [...EVENTS, ...BONUS_EVENTS];
+
+    const calendarGrid = document.getElementById("calendarGrid");
+    const bonusGrid = document.getElementById("bonusGrid");
+    const modalOverlay = document.getElementById("modalOverlay");
+    const modalClose = document.getElementById("modalClose");
+    const modalMonth = document.getElementById("modalMonth");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDescription = document.getElementById("modalDescription");
+    const modalWhen = document.getElementById("modalWhen");
+    const modalWhere = document.getElementById("modalWhere");
+    const modalBring = document.getElementById("modalBring");
+    const modalKnow = document.getElementById("modalKnow");
+    const btnRsvp = document.getElementById("btnRsvp");
+
+    function renderCalendar() {
+      calendarGrid.innerHTML = "";
+      EVENTS.forEach((ev) => {
+        const scene = document.createElement("div");
+        scene.className = "card-scene";
+        scene.setAttribute("role", "button");
+        scene.setAttribute("tabindex", "0");
+        scene.setAttribute("aria-label", `${ev.month}: ${ev.title}. Click to flip.`);
+
+        scene.innerHTML = `
+          <div class="card-inner">
+            <div class="card-face card-front" style="--card-bg: ${ev.bg}; --card-ink: ${ev.ink};">
+              <div class="month-title">${ev.month}</div>
+              <div class="event-name-front">${ev.title}</div>
+            </div>
+            <div class="card-face card-back">
+              <div class="back-desc">${ev.summary}</div>
+              <button type="button" class="card-cta" data-id="${ev.id}" style="--btn-bg: ${ev.bg}; --btn-ink: ${ev.ink};">See Details &amp; RSVP</button>
+            </div>
+          </div>
+        `;
+
+        scene.addEventListener("click", (e) => {
+          const cta = e.target.closest(".card-cta");
+          if (cta) {
+            e.stopPropagation();
+            openModal(ev.id);
+            return;
+          }
+          scene.classList.toggle("is-flipped");
+        });
+
+        scene.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            scene.classList.toggle("is-flipped");
+          }
+        });
+
+        calendarGrid.appendChild(scene);
+      });
+    }
+
+    function renderBonus() {
+      bonusGrid.innerHTML = "";
+      BONUS_EVENTS.forEach((ev) => {
+        const card = document.createElement("article");
+        card.className = "bonus-card";
+        card.style.backgroundColor = ev.bg;
+        card.style.color = ev.ink;
+
+        card.innerHTML = `
+          <div>
+            <div class="bonus-month">${ev.month}</div>
+            <h3 class="bonus-title">${ev.title}</h3>
+            <p class="bonus-desc">${ev.summary}</p>
+          </div>
+          <button type="button" class="card-cta" data-id="${ev.id}">See Details &amp; RSVP</button>
+        `;
+
+        card.addEventListener("click", () => openModal(ev.id));
+        bonusGrid.appendChild(card);
+      });
+
+      const placeholder = document.createElement("div");
+      placeholder.className = "bonus-card placeholder";
+      placeholder.innerHTML = `
+        <div>
+          <div class="bonus-title" style="font-size: 1.6rem;">More to come</div>
+          <p class="bonus-desc">Extra hangs and pop-ups will show up here throughout the year.</p>
+        </div>
+      `;
+      bonusGrid.appendChild(placeholder);
+    }
+
+    function safeSetHash(hash) {
+      if (window.location.protocol !== "file:") {
+        try {
+          history.replaceState(null, "", hash || window.location.pathname + window.location.search);
+        } catch (err) {
+          // Ignore security errors on restricted origins
+        }
+      }
+    }
+
+    function openModal(id) {
+      const ev = ALL_EVENTS.find((item) => item.id === id);
+      if (!ev) return;
+
+      modalMonth.textContent = ev.month;
+      modalTitle.textContent = ev.title;
+      modalDescription.textContent = ev.description;
+      modalWhen.textContent = ev.when;
+      modalWhere.textContent = ev.where;
+      modalBring.textContent = ev.bring;
+      modalKnow.textContent = ev.know;
+
+      if (ev.rsvpUrl) {
+        btnRsvp.href = ev.rsvpUrl;
+        btnRsvp.textContent = "RSVP on Paperless Post";
+        btnRsvp.classList.remove("is-disabled");
+        btnRsvp.removeAttribute("aria-disabled");
+      } else {
+        btnRsvp.href = "#";
+        btnRsvp.textContent = "RSVP Coming Soon";
+        btnRsvp.classList.add("is-disabled");
+        btnRsvp.setAttribute("aria-disabled", "true");
+      }
+
+      modalOverlay.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+      safeSetHash(`#${ev.id}`);
+    }
+
+    function closeModal() {
+      modalOverlay.classList.remove("is-open");
+      document.body.style.overflow = "";
+      safeSetHash("");
+    }
+
+    modalClose.addEventListener("click", closeModal);
+    modalOverlay.addEventListener("click", (e) => {
+      if (e.target === modalOverlay) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modalOverlay.classList.contains("is-open")) {
+        closeModal();
+      }
+    });
+
+    renderCalendar();
+    renderBonus();
+
+    const initialHash = window.location.hash.replace("#", "");
+    if (initialHash && ALL_EVENTS.some((e) => e.id === initialHash)) {
+      openModal(initialHash);
+    }
+  </script>
+</body>
+</html>
