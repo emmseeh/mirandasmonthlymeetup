@@ -158,14 +158,15 @@
       background-color: var(--card-bg, var(--horizon));
     }
 
-    /* Back face: NO repeated title — plenty of space for description + button */
+    /* Back face: text nudged up, button nudged down with side margins */
     .card-back {
       background-color: var(--cream-text);
       color: var(--ink);
       transform: rotateY(180deg);
       justify-content: space-between;
+      align-items: center;
       gap: 0.5rem;
-      padding: 1rem 0.75rem;
+      padding: 0.85rem 0.75rem 0.7rem;
     }
 
     /* Front of card typography */
@@ -186,34 +187,37 @@
       letter-spacing: 0.01em;
     }
 
-    /* Larger, crisp description on the back of the card */
+    /* Description positioned slightly higher with room to avoid 4th-line clipping */
     .back-desc {
       font-family: var(--font-sans);
-      font-size: clamp(0.88rem, 2.4vw, 1.08rem);
+      font-size: clamp(0.84rem, 2.25vw, 1.04rem);
       font-weight: 400;
-      line-height: 1.32;
+      line-height: 1.28;
       color: var(--ink);
-      margin-top: auto;
+      margin-top: 0.25rem;
       margin-bottom: auto;
       display: -webkit-box;
-      -webkit-line-clamp: 4;
+      -webkit-line-clamp: 5;
       -webkit-box-orient: vertical;
       overflow: hidden;
+      padding-bottom: 0.1rem;
     }
 
-    /* Larger, color-matched button on the back of flip cards & Bonus Event cards */
+    /* Narrower, color-matched button with clean side breathing room */
     .card-cta {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-family: var(--font-sans);
-      font-size: clamp(0.82rem, 2.05vw, 0.98rem);
+      font-size: clamp(0.76rem, 1.9vw, 0.92rem);
       font-weight: 600;
       color: var(--btn-ink, var(--cream-text));
       background-color: var(--btn-bg, var(--depth));
       border: 1.5px solid var(--ink);
       border-radius: 999px;
-      padding: 0.5rem 1.08rem;
+      padding: 0.42rem 0.9rem;
+      max-width: 90%;
+      margin-bottom: 0.1rem;
       text-decoration: none;
       cursor: pointer;
       white-space: nowrap;
@@ -240,17 +244,19 @@
         padding: 0.45rem;
       }
       .card-back {
-        padding: 0.6rem 0.4rem;
-        gap: 0.35rem;
+        padding: 0.55rem 0.45rem 0.45rem;
+        gap: 0.3rem;
       }
       .back-desc {
-        font-size: 0.82rem;
-        line-height: 1.25;
-        -webkit-line-clamp: 3;
+        font-size: 0.78rem;
+        line-height: 1.22;
+        margin-top: 0.15rem;
+        -webkit-line-clamp: 4;
       }
       .card-cta {
-        font-size: 0.72rem;
-        padding: 0.34rem 0.68rem;
+        font-size: 0.66rem;
+        padding: 0.28rem 0.55rem;
+        max-width: 92%;
       }
     }
 
@@ -656,7 +662,7 @@
         where: AT_HOME,
         bring: "A jar (or homemade batch) of sauce or favorite topping + leftover container.",
         know: "Pasta shapes (including gluten-free & dairy-free) provided.",
-        summary: "Everyone brings their favorite pasta sauce or topping. Actual pasta provided.",
+        summary: "Bring a sauce or topping to share. Pasta provided.",
         description:
           "Come hungry and leave with leftovers. Everyone brings a jar (or homemade batch) of their favorite pasta sauce or topping to share, and plenty of pasta shapes (including gluten-free and dairy-free options) will be provided. Mix and match your own bowl, try a few combinations, and bring a container if you want to pack up extra to take home.",
         rsvpUrl: ""
@@ -712,248 +718,4 @@
         title: "Fireside Flicks",
         bg: "#e96fba", // Pulse Pink
         ink: "#0b131b",
-        when: "Saturday, Aug 21, 2027 · ~7:45 PM (dusk, tentative)",
-        where: AT_HOME,
-        bring: "A lawn chair or blanket (and bug spray if you like).",
-        know: "Free · Movie pick posted closer to August. Rain backup: indoors.",
-        summary: "Outdoor projector movie night and a bonfire in the backyard.",
-        description:
-          "Settle in for a cozy end-of-summer backyard hangout with an outdoor projector movie and a bonfire. Bring a lawn chair or blanket (and bug spray if you like), grab a seat by the fire, and drop in for half the movie or stay until the credits roll.",
-        rsvpUrl: ""
-      },
-      {
-        id: "september",
-        month: "September",
-        title: "Backyard Olympics",
-        bg: "#8a7b23", // Mossy Olive / Chartreuse
-        ink: "#fbf6ec",
-        when: "Saturday, Sep 18, 2027 · 3:00–6:30 PM (tentative)",
-        where: AT_HOME,
-        bring: "A partner & a team name (or come solo and we’ll pair you up!).",
-        know: "Free · Game-centric, no beer required.",
-        summary: "Pick a partner and participate in the Ultimate Tournament of Champions.",
-        description:
-          "Pick a partner and participate in the Ultimate Tournament of Champions—a silly, low-stakes backyard showdown featuring Cornhole, Flip Cup, Beer (optional) Pong, and other classic tailgate games (no beer required!). We’ll need teams and team names, so start brainstorming now, or show up solo and we’ll pair you up on the spot.",
-        rsvpUrl: ""
-      },
-      {
-        id: "october",
-        month: "October",
-        title: "Gourd Vibes Only",
-        bg: "#0f463b", // Depth (Dark Moody Teal)
-        ink: "#fbf6ec",
-        when: "Saturday, Oct 16, 2027 · 1:00–3:30 PM (tentative)",
-        where: "Local park pavilion (exact park TBD)",
-        bring: "Your own pumpkin (paint, markers & stickers provided).",
-        know: "Kid-friendly · Mess-free, no carving required.",
-        summary: "Fall afternoon decorating pumpkins at the park.",
-        description:
-          "A festive, low-effort fall afternoon at the park decorating pumpkins with paint, markers, and stickers. No carving mess required—all decorating supplies will be provided, just bring your own pumpkin. Super easy and kid-friendly.",
-        rsvpUrl: ""
-      },
-      {
-        id: "november",
-        month: "November",
-        title: "Shop Small Crawl",
-        bg: "#94144e", // Pink-Cranberry
-        ink: "#fbf6ec",
-        when: "Saturday, Nov 20, 2027 · 10:30 AM–1:30 PM (tentative)",
-        where: "Walkable local neighborhood (route TBD)",
-        bring: "Comfy shoes and a tote bag if you plan to shop.",
-        know: "Zero pressure to buy anything—window shopping is encouraged.",
-        summary: "Early holiday shopping at local boutiques.",
-        description:
-          "Knock out early holiday shopping before the December chaos hits. I’ll curate a list of local shops, map out the route, and share estimated stop times so you can join wherever and whenever works for you. If you have a favorite local spot you want included, let me know! Zero pressure to buy anything; window shopping is encouraged.",
-        rsvpUrl: ""
-      },
-      {
-        id: "december",
-        month: "December",
-        title: "Frost & Swap",
-        bg: "#fa631a", // Ember Orange
-        ink: "#0b131b",
-        when: "Saturday, Dec 11, 2027 · 2:00–5:00 PM (tentative)",
-        where: AT_HOME,
-        bring: "A batch of cookies for the swap.",
-        know: "Sugar cookies, frosting, sprinkles & takeout tins provided.",
-        summary: "Cookie swap and sugar cookie decorating.",
-        description:
-          "Bring a batch of cookies for the cookie swap, and we’ll have sugar cookies, frosting, and sprinkles ready to decorate together. Trade a few favorites, decorate a couple of cookies, and head home with a tin full of treats before everyone scatters for the holidays.",
-        rsvpUrl: ""
-      }
-    ];
-
-    const BONUS_EVENTS = [
-      {
-        id: "molly-10th",
-        month: "February · Bonus",
-        title: "Molly’s 10th Birthday Tour",
-        bg: "#f4ebd9", // Distinct warm sandstone (not used in the 12-month grid)
-        ink: "#0b131b",
-        when: "Saturday, Feb 13, 2027 · Daytime (stop times TBD)",
-        where: "Pet stores, park & scenic drive around Nashville",
-        bring: "Your dog (if leashed & friendly) or just yourself!",
-        know: "Separate from February’s Closet Refresh. Join for any single stop.",
-        summary:
-          "Pet store stops, a walk, a drive, and park time for my fluffy sweet dog.",
-        description:
-          "Turning 10 is a big milestone, so Molly is getting spoiled all day with her favorite things: a couple of pet store stops, a walk, a scenic drive, and plenty of park time. Completely separate from February’s Closet Refresh—come join for any single stop if you love a fluffy sweet Golden Retriever!",
-        rsvpUrl: ""
-      }
-    ];
-
-    const ALL_EVENTS = [...EVENTS, ...BONUS_EVENTS];
-
-    const calendarGrid = document.getElementById("calendarGrid");
-    const bonusGrid = document.getElementById("bonusGrid");
-    const modalOverlay = document.getElementById("modalOverlay");
-    const modalClose = document.getElementById("modalClose");
-    const modalMonth = document.getElementById("modalMonth");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalDescription = document.getElementById("modalDescription");
-    const modalWhen = document.getElementById("modalWhen");
-    const modalWhere = document.getElementById("modalWhere");
-    const modalBring = document.getElementById("modalBring");
-    const modalKnow = document.getElementById("modalKnow");
-    const btnRsvp = document.getElementById("btnRsvp");
-
-    function renderCalendar() {
-      calendarGrid.innerHTML = "";
-      EVENTS.forEach((ev) => {
-        const scene = document.createElement("div");
-        scene.className = "card-scene";
-        scene.setAttribute("role", "button");
-        scene.setAttribute("tabindex", "0");
-        scene.setAttribute("aria-label", `${ev.month}: ${ev.title}. Click to flip.`);
-
-        scene.innerHTML = `
-          <div class="card-inner">
-            <div class="card-face card-front" style="--card-bg: ${ev.bg}; --card-ink: ${ev.ink};">
-              <div class="month-title">${ev.month}</div>
-              <div class="event-name-front">${ev.title}</div>
-            </div>
-            <div class="card-face card-back">
-              <div class="back-desc">${ev.summary}</div>
-              <button type="button" class="card-cta" data-id="${ev.id}" style="--btn-bg: ${ev.bg}; --btn-ink: ${ev.ink};">See Details &amp; RSVP</button>
-            </div>
-          </div>
-        `;
-
-        scene.addEventListener("click", (e) => {
-          const cta = e.target.closest(".card-cta");
-          if (cta) {
-            e.stopPropagation();
-            openModal(ev.id);
-            return;
-          }
-          scene.classList.toggle("is-flipped");
-        });
-
-        scene.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            scene.classList.toggle("is-flipped");
-          }
-        });
-
-        calendarGrid.appendChild(scene);
-      });
-    }
-
-    function renderBonus() {
-      bonusGrid.innerHTML = "";
-      BONUS_EVENTS.forEach((ev) => {
-        const card = document.createElement("article");
-        card.className = "bonus-card";
-        card.style.backgroundColor = ev.bg;
-        card.style.color = ev.ink;
-
-        card.innerHTML = `
-          <div>
-            <div class="bonus-month">${ev.month}</div>
-            <h3 class="bonus-title">${ev.title}</h3>
-            <p class="bonus-desc">${ev.summary}</p>
-          </div>
-          <button type="button" class="card-cta" data-id="${ev.id}">See Details &amp; RSVP</button>
-        `;
-
-        card.addEventListener("click", () => openModal(ev.id));
-        bonusGrid.appendChild(card);
-      });
-
-      const placeholder = document.createElement("div");
-      placeholder.className = "bonus-card placeholder";
-      placeholder.innerHTML = `
-        <div>
-          <div class="bonus-title" style="font-size: 1.6rem;">More to come</div>
-          <p class="bonus-desc">Extra hangs and pop-ups will show up here throughout the year.</p>
-        </div>
-      `;
-      bonusGrid.appendChild(placeholder);
-    }
-
-    function safeSetHash(hash) {
-      if (window.location.protocol !== "file:") {
-        try {
-          history.replaceState(null, "", hash || window.location.pathname + window.location.search);
-        } catch (err) {
-          // Ignore security errors on restricted origins
-        }
-      }
-    }
-
-    function openModal(id) {
-      const ev = ALL_EVENTS.find((item) => item.id === id);
-      if (!ev) return;
-
-      modalMonth.textContent = ev.month;
-      modalTitle.textContent = ev.title;
-      modalDescription.textContent = ev.description;
-      modalWhen.textContent = ev.when;
-      modalWhere.textContent = ev.where;
-      modalBring.textContent = ev.bring;
-      modalKnow.textContent = ev.know;
-
-      if (ev.rsvpUrl) {
-        btnRsvp.href = ev.rsvpUrl;
-        btnRsvp.textContent = "RSVP on Paperless Post";
-        btnRsvp.classList.remove("is-disabled");
-        btnRsvp.removeAttribute("aria-disabled");
-      } else {
-        btnRsvp.href = "#";
-        btnRsvp.textContent = "RSVP Coming Soon";
-        btnRsvp.classList.add("is-disabled");
-        btnRsvp.setAttribute("aria-disabled", "true");
-      }
-
-      modalOverlay.classList.add("is-open");
-      document.body.style.overflow = "hidden";
-      safeSetHash(`#${ev.id}`);
-    }
-
-    function closeModal() {
-      modalOverlay.classList.remove("is-open");
-      document.body.style.overflow = "";
-      safeSetHash("");
-    }
-
-    modalClose.addEventListener("click", closeModal);
-    modalOverlay.addEventListener("click", (e) => {
-      if (e.target === modalOverlay) closeModal();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && modalOverlay.classList.contains("is-open")) {
-        closeModal();
-      }
-    });
-
-    renderCalendar();
-    renderBonus();
-
-    const initialHash = window.location.hash.replace("#", "");
-    if (initialHash && ALL_EVENTS.some((e) => e.id === initialHash)) {
-      openModal(initialHash);
-    }
-  </script>
-</body>
-</html>
+        when:
