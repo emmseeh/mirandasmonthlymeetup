@@ -16,15 +16,16 @@
 
   <style>
     :root {
-      /* The Color Palette Studio */
+      /* 6-Color Palette */
       --canvas: #efdfc3;
+      --pink-cranberry: #94144e;
       --horizon: #8ca5ee;
       --pulse: #e96fba;
-      --ember: #fa631a;
-      --bronze: #8a7b23;
+      --moss-olive: #8a7b23;
       --depth: #0f463b;
+      --ember: #fa631a;
 
-      /* Distinct neutral surface for Bonus Events (not used in the 12-month grid) */
+      /* Distinct neutral surface for Bonus Events */
       --bonus-bg: #f4ebd9;
 
       /* Cool nearly-black ink, borders, and hard offset shadows */
@@ -55,9 +56,9 @@
       background-color: var(--canvas);
       color: var(--ink);
       font-family: var(--font-sans);
-      line-height: 1.45;
+      line-height: 1.5;
       min-height: 100vh;
-      padding: 2rem 1rem 4rem;
+      padding: 2.25rem 1rem 4rem;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -69,27 +70,36 @@
     /* Header */
     header {
       text-align: center;
-      margin-bottom: 2.25rem;
+      margin-bottom: 2.4rem;
     }
 
     h1 {
       font-family: var(--font-serif);
       font-weight: 400;
-      font-size: clamp(2.8rem, 6.5vw, 4.4rem);
+      font-size: clamp(2.85rem, 6.5vw, 4.4rem);
       line-height: 1.02;
       color: var(--ink);
       letter-spacing: -0.01em;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.9rem;
     }
 
     .subtitle {
       font-family: var(--font-sans);
-      font-size: clamp(1rem, 2.2vw, 1.15rem);
-      font-weight: 500;
+      font-size: clamp(1.02rem, 2.2vw, 1.15rem);
+      font-weight: 400;
       color: var(--ink);
-      max-width: 600px;
+      max-width: 630px;
+      margin: 0 auto 0.95rem;
+      line-height: 1.55;
+    }
+
+    .subtitle-tip {
+      font-family: var(--font-sans);
+      font-size: clamp(0.95rem, 2vw, 1.05rem);
+      font-weight: 600;
+      color: var(--depth);
+      max-width: 540px;
       margin: 0 auto;
-      opacity: 0.9;
     }
 
     /* 12-Month Square Grid: 3 columns on mobile, 4 columns on desktop */
@@ -174,7 +184,7 @@
       letter-spacing: 0.01em;
     }
 
-    /* Back of card typography (bigger title & description) */
+    /* Back of card typography */
     .back-title {
       font-family: var(--font-serif);
       font-weight: 400;
@@ -195,27 +205,27 @@
       overflow: hidden;
     }
 
-    /* Shared button style used on BOTH the 12-month flip cards and Bonus Event cards */
+    /* Larger, color-matched button on the back of flip cards & Bonus Event cards */
     .card-cta {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-family: var(--font-sans);
-      font-size: clamp(0.76rem, 1.9vw, 0.92rem);
+      font-size: clamp(0.82rem, 2.05vw, 0.98rem);
       font-weight: 600;
-      color: var(--cream-text);
-      background-color: var(--depth);
-      border: none;
+      color: var(--btn-ink, var(--cream-text));
+      background-color: var(--btn-bg, var(--depth));
+      border: 1.5px solid var(--ink);
       border-radius: 999px;
-      padding: 0.42rem 0.95rem;
+      padding: 0.48rem 1.05rem;
       text-decoration: none;
       cursor: pointer;
       white-space: nowrap;
-      transition: background-color 0.15s ease, transform 0.12s ease;
+      transition: transform 0.12s ease, opacity 0.15s ease;
     }
 
     .card-cta:hover {
-      background-color: #145b4d;
+      opacity: 0.9;
       transform: translateY(-1px);
     }
 
@@ -239,17 +249,13 @@
         -webkit-line-clamp: 2;
       }
       .card-cta {
-        padding: 0.32rem 0.65rem;
+        font-size: 0.72rem;
+        padding: 0.34rem 0.68rem;
       }
     }
 
     /* Bonus Events Section */
     .section-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.5rem;
       margin-bottom: 1.1rem;
       border-top: var(--border-w) solid var(--ink);
       padding-top: 1.75rem;
@@ -261,14 +267,6 @@
       font-size: clamp(2rem, 4.2vw, 2.6rem);
       color: var(--ink);
       line-height: 1.05;
-    }
-
-    .section-header p {
-      font-family: var(--font-sans);
-      font-size: 0.98rem;
-      font-weight: 500;
-      color: var(--ink);
-      opacity: 0.85;
     }
 
     .bonus-grid {
@@ -349,15 +347,6 @@
       font-size: 1rem;
       line-height: 1.4;
       font-weight: 400;
-    }
-
-    /* Footer */
-    footer {
-      text-align: center;
-      margin-top: 3rem;
-      font-size: 0.92rem;
-      color: var(--ink);
-      opacity: 0.78;
     }
 
     /* Event Detail Modal */
@@ -489,7 +478,6 @@
       color: var(--depth);
     }
 
-    /* Clean UX Action Buttons (distinct from card shadow aesthetic) */
     .modal-actions {
       display: flex;
       flex-wrap: wrap;
@@ -499,16 +487,15 @@
 
     .btn-action {
       font-family: var(--font-sans);
-      font-size: 0.98rem;
+      font-size: 1rem;
       font-weight: 600;
       border-radius: 999px;
-      padding: 0.68rem 1.3rem;
+      padding: 0.72rem 1.4rem;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.4rem;
       transition: background-color 0.15s ease, transform 0.12s ease, opacity 0.15s ease;
     }
 
@@ -535,23 +522,11 @@
       pointer-events: none;
     }
 
-    .btn-secondary {
-      background-color: transparent;
+    .modal-footnote {
+      font-size: 0.88rem;
       color: var(--ink);
-      border: 1.5px solid rgba(11, 19, 27, 0.35);
-    }
-
-    .btn-secondary:hover {
-      background-color: rgba(11, 19, 27, 0.06);
-      border-color: var(--ink);
-    }
-
-    .copy-feedback {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--depth);
-      margin-top: 0.65rem;
-      min-height: 1.2rem;
+      opacity: 0.72;
+      margin-top: 1rem;
     }
   </style>
 </head>
@@ -560,7 +535,10 @@
     <header>
       <h1>Miranda’s Monthly Meetup</h1>
       <p class="subtitle">
-        2027 · Once a month, low-pressure, drop-in friendly. Tap any card to flip it, then open the details.
+        My two words for 2027 are <strong>community</strong> and <strong>whimsy</strong>—so I’m putting them together by hosting one fun, low-commitment get-together every month. I tried to mix things up so there’s something for everyone, and most months you can pop in for 30 minutes or stay the whole time.
+      </p>
+      <p class="subtitle-tip">
+        Tap any card to flip it, then hit “See Details &amp; RSVP” for the scoop.
       </p>
     </header>
 
@@ -572,15 +550,10 @@
       <section aria-labelledby="bonusHeading">
         <div class="section-header">
           <h2 id="bonusHeading">Bonus Events</h2>
-          <p>Extra pop-ups &amp; milestone hangs outside the main 12.</p>
         </div>
         <div class="bonus-grid" id="bonusGrid"></div>
       </section>
     </main>
-
-    <footer>
-      Nashville, TN · Details and exact dates updated as each month gets closer.
-    </footer>
   </div>
 
   <!-- Event Detail Modal -->
@@ -590,7 +563,6 @@
       <div class="modal-month" id="modalMonth"></div>
       <h3 class="modal-title" id="modalTitle"></h3>
 
-      <!-- Quick description BEFORE When & Where -->
       <p class="modal-body" id="modalDescription"></p>
 
       <div class="modal-meta">
@@ -616,25 +588,26 @@
         <a class="btn-action btn-primary" id="btnRsvp" href="#" target="_blank" rel="noopener noreferrer">
           RSVP Coming Soon
         </a>
-        <button class="btn-action btn-secondary" id="btnCopyLink" type="button">
-          Copy event link
-        </button>
       </div>
-      <div class="copy-feedback" id="copyFeedback"></div>
+
+      <p class="modal-footnote">
+        More details and exact dates will be updated here and on Paperless Post as this month gets closer.
+      </p>
     </div>
   </div>
 
   <script>
     const AT_HOME = "Miranda’s place in East Nashville (text me for the address)";
 
+    // Each of the 6 palette colors is used twice across the 12 months, with no adjacent repeats.
     // To activate a month's RSVP button, paste your Paperless Post invite URL into `rsvpUrl: "https://..."`
     const EVENTS = [
       {
         id: "january",
         month: "January",
         title: "Cut, Paste, Manifest",
-        bg: "#fa631a", // Ember
-        ink: "#0b131b",
+        bg: "#94144e", // Pink-Cranberry
+        ink: "#fbf6ec",
         when: "Saturday, Jan 16, 2027 · 2:00–5:00 PM (tentative)",
         where: AT_HOME,
         bring: "Old magazines if you have them (optional—supplies & snacks provided).",
@@ -648,7 +621,7 @@
         id: "february",
         month: "February",
         title: "The Closet Refresh",
-        bg: "#8ca5ee", // Horizon
+        bg: "#8ca5ee", // Horizon Blue
         ink: "#0b131b",
         when: "Saturday, Feb 20, 2027 · 1:00–4:00 PM (tentative)",
         where: AT_HOME,
@@ -663,22 +636,22 @@
         id: "march",
         month: "March",
         title: "Miranda’s Birthday Tour",
-        bg: "#e96fba", // Pulse
+        bg: "#e96fba", // Pulse Pink
         ink: "#0b131b",
-        when: "Saturday, Mar 27, 2027 · All day (timeline TBD)",
-        where: "Novelette Booksellers, Yellow Table Cafe & stops around Nashville",
-        bring: "Comfy walking shoes and yourself.",
-        know: "Choose-your-own-adventure—join for one 45-minute stop or the whole day.",
-        summary: "Bookstore, Yellow Table Cafe, a walk, shops, art museum & dinner.",
+        when: "Saturday, Mar 27, 2027 · Time TBD",
+        where: "Around Nashville (TBD)",
+        bring: "Just yourself!",
+        know: "Something fun is in the works—full plan coming soon.",
+        summary: "Starting my new year off right—something fun is in the works!",
         description:
-          "I’m spending the day hitting a few of my favorite spots—starting at Novelette Booksellers and Yellow Table Cafe, taking a walk, popping into local shops, hitting the art museum (First Saturday WeHo Art Crawl / Frist option), and ending with dinner.",
+          "I want to start my new year off right with a fun birthday hang. I haven’t locked in the exact itinerary yet, so check back soon for the full plan!",
         rsvpUrl: ""
       },
       {
         id: "april",
         month: "April",
         title: "The Great Pasta Bar",
-        bg: "#8a7b23", // Bronze
+        bg: "#8a7b23", // Mossy Olive / Chartreuse
         ink: "#fbf6ec",
         when: "Saturday, Apr 17, 2027 · 5:30–8:00 PM (tentative)",
         where: AT_HOME,
@@ -693,7 +666,7 @@
         id: "may",
         month: "May",
         title: "Roll Call",
-        bg: "#0f463b", // Depth
+        bg: "#0f463b", // Depth (Dark Moody Teal)
         ink: "#fbf6ec",
         when: "Saturday, May 15, 2027 · Afternoon session (time TBD)",
         where: "Local roller rink, Nashville (indoors)",
@@ -708,7 +681,7 @@
         id: "june",
         month: "June",
         title: "Not Your Average Book Club",
-        bg: "#fa631a", // Ember
+        bg: "#fa631a", // Ember Orange
         ink: "#0b131b",
         when: "Saturday, Jun 19, 2027 · 2:00–4:30 PM (tentative)",
         where: AT_HOME,
@@ -723,7 +696,7 @@
         id: "july",
         month: "July",
         title: "Board Game Bonanza",
-        bg: "#8ca5ee", // Horizon
+        bg: "#8ca5ee", // Horizon Blue
         ink: "#0b131b",
         when: "Saturday, Jul 17, 2027 · 6:00–9:30 PM (tentative)",
         where: AT_HOME,
@@ -738,7 +711,7 @@
         id: "august",
         month: "August",
         title: "Fireside Flicks",
-        bg: "#e96fba", // Pulse
+        bg: "#e96fba", // Pulse Pink
         ink: "#0b131b",
         when: "Saturday, Aug 21, 2027 · ~7:45 PM (dusk, tentative)",
         where: AT_HOME,
@@ -753,7 +726,7 @@
         id: "september",
         month: "September",
         title: "Backyard Olympics",
-        bg: "#8a7b23", // Bronze
+        bg: "#8a7b23", // Mossy Olive / Chartreuse
         ink: "#fbf6ec",
         when: "Saturday, Sep 18, 2027 · 3:00–6:30 PM (tentative)",
         where: AT_HOME,
@@ -768,7 +741,7 @@
         id: "october",
         month: "October",
         title: "Gourd Vibes Only",
-        bg: "#0f463b", // Depth
+        bg: "#0f463b", // Depth (Dark Moody Teal)
         ink: "#fbf6ec",
         when: "Saturday, Oct 16, 2027 · 1:00–3:30 PM (tentative)",
         where: "Local park pavilion (exact park TBD)",
@@ -783,8 +756,8 @@
         id: "november",
         month: "November",
         title: "Shop Small Crawl",
-        bg: "#fa631a", // Ember
-        ink: "#0b131b",
+        bg: "#94144e", // Pink-Cranberry
+        ink: "#fbf6ec",
         when: "Saturday, Nov 20, 2027 · 10:30 AM–1:30 PM (tentative)",
         where: "Walkable local neighborhood (route TBD)",
         bring: "Comfy shoes and a tote bag if you plan to shop.",
@@ -798,7 +771,7 @@
         id: "december",
         month: "December",
         title: "Frost & Swap",
-        bg: "#8ca5ee", // Horizon
+        bg: "#fa631a", // Ember Orange
         ink: "#0b131b",
         when: "Saturday, Dec 11, 2027 · 2:00–5:00 PM (tentative)",
         where: AT_HOME,
@@ -844,10 +817,6 @@
     const modalBring = document.getElementById("modalBring");
     const modalKnow = document.getElementById("modalKnow");
     const btnRsvp = document.getElementById("btnRsvp");
-    const btnCopyLink = document.getElementById("btnCopyLink");
-    const copyFeedback = document.getElementById("copyFeedback");
-
-    let activeEvent = null;
 
     function renderCalendar() {
       calendarGrid.innerHTML = "";
@@ -867,7 +836,7 @@
             <div class="card-face card-back">
               <div class="back-title">${ev.title}</div>
               <div class="back-desc">${ev.summary}</div>
-              <button type="button" class="card-cta" data-id="${ev.id}">See Details &amp; RSVP</button>
+              <button type="button" class="card-cta" data-id="${ev.id}" style="--btn-bg: ${ev.bg}; --btn-ink: ${ev.ink};">See Details &amp; RSVP</button>
             </div>
           </div>
         `;
@@ -925,10 +894,19 @@
       bonusGrid.appendChild(placeholder);
     }
 
+    function safeSetHash(hash) {
+      if (window.location.protocol !== "file:") {
+        try {
+          history.replaceState(null, "", hash || window.location.pathname + window.location.search);
+        } catch (err) {
+          // Ignore security errors on restricted origins
+        }
+      }
+    }
+
     function openModal(id) {
       const ev = ALL_EVENTS.find((item) => item.id === id);
       if (!ev) return;
-      activeEvent = ev;
 
       modalMonth.textContent = ev.month;
       modalTitle.textContent = ev.title;
@@ -950,16 +928,15 @@
         btnRsvp.setAttribute("aria-disabled", "true");
       }
 
-      copyFeedback.textContent = "";
       modalOverlay.classList.add("is-open");
       document.body.style.overflow = "hidden";
-      history.replaceState(null, "", `#${ev.id}`);
+      safeSetHash(`#${ev.id}`);
     }
 
     function closeModal() {
       modalOverlay.classList.remove("is-open");
       document.body.style.overflow = "";
-      history.replaceState(null, "", window.location.pathname + window.location.search);
+      safeSetHash("");
     }
 
     modalClose.addEventListener("click", closeModal);
@@ -969,17 +946,6 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && modalOverlay.classList.contains("is-open")) {
         closeModal();
-      }
-    });
-
-    btnCopyLink.addEventListener("click", async () => {
-      if (!activeEvent) return;
-      const shareUrl = `${window.location.origin}${window.location.pathname}#${activeEvent.id}`;
-      try {
-        await navigator.clipboard.writeText(shareUrl);
-        copyFeedback.textContent = "Event link copied!";
-      } catch {
-        copyFeedback.textContent = shareUrl;
       }
     });
 
