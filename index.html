@@ -572,7 +572,7 @@
         </a>
       </div>
 
-      <p class="modal-footnote">
+      <p class="modal-footnote" id="modalFootnote">
         More details and exact dates will be updated here and on Paperless Post as this month gets closer.
       </p>
     </div>
@@ -799,6 +799,7 @@
     const modalBring = document.getElementById("modalBring");
     const modalKnow = document.getElementById("modalKnow");
     const btnRsvp = document.getElementById("btnRsvp");
+    const modalFootnote = document.getElementById("modalFootnote");
 
     function renderCalendar() {
       calendarGrid.innerHTML = "";
@@ -902,11 +903,13 @@
         btnRsvp.textContent = "RSVP on Paperless Post";
         btnRsvp.classList.remove("is-disabled");
         btnRsvp.removeAttribute("aria-disabled");
+        modalFootnote.style.display = "none";
       } else {
         btnRsvp.href = "#";
         btnRsvp.textContent = "RSVP Coming Soon";
         btnRsvp.classList.add("is-disabled");
         btnRsvp.setAttribute("aria-disabled", "true");
+        modalFootnote.style.display = "";
       }
 
       modalOverlay.classList.add("is-open");
