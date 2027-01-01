@@ -16,7 +16,7 @@
 
   <style>
     :root {
-      /* 6-Color Palette */
+      /* 6-Color Balanced Palette */
       --canvas: #efdfc3;
       --pink-cranberry: #94144e;
       --horizon: #8ca5ee;
@@ -158,12 +158,14 @@
       background-color: var(--card-bg, var(--horizon));
     }
 
+    /* Back face: NO repeated title — plenty of space for description + button */
     .card-back {
       background-color: var(--cream-text);
       color: var(--ink);
       transform: rotateY(180deg);
       justify-content: space-between;
-      padding: 0.9rem 0.65rem;
+      gap: 0.5rem;
+      padding: 1rem 0.75rem;
     }
 
     /* Front of card typography */
@@ -184,23 +186,17 @@
       letter-spacing: 0.01em;
     }
 
-    /* Back of card typography */
-    .back-title {
-      font-family: var(--font-serif);
-      font-weight: 400;
-      font-size: clamp(1.3rem, 3.6vw, 1.8rem);
-      line-height: 1.02;
-      color: var(--ink);
-    }
-
+    /* Larger, crisp description on the back of the card */
     .back-desc {
       font-family: var(--font-sans);
-      font-size: clamp(0.86rem, 2.3vw, 1.04rem);
+      font-size: clamp(0.88rem, 2.4vw, 1.08rem);
       font-weight: 400;
-      line-height: 1.28;
+      line-height: 1.32;
       color: var(--ink);
+      margin-top: auto;
+      margin-bottom: auto;
       display: -webkit-box;
-      -webkit-line-clamp: 3;
+      -webkit-line-clamp: 4;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
@@ -217,10 +213,11 @@
       background-color: var(--btn-bg, var(--depth));
       border: 1.5px solid var(--ink);
       border-radius: 999px;
-      padding: 0.48rem 1.05rem;
+      padding: 0.5rem 1.08rem;
       text-decoration: none;
       cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
       transition: transform 0.12s ease, opacity 0.15s ease;
     }
 
@@ -243,10 +240,13 @@
         padding: 0.45rem;
       }
       .card-back {
-        padding: 0.5rem 0.35rem;
+        padding: 0.6rem 0.4rem;
+        gap: 0.35rem;
       }
       .back-desc {
-        -webkit-line-clamp: 2;
+        font-size: 0.82rem;
+        line-height: 1.25;
+        -webkit-line-clamp: 3;
       }
       .card-cta {
         font-size: 0.72rem;
@@ -599,22 +599,21 @@
   <script>
     const AT_HOME = "Miranda’s place in East Nashville (text me for the address)";
 
-    // Each of the 6 palette colors is used twice across the 12 months, with no adjacent repeats.
     // To activate a month's RSVP button, paste your Paperless Post invite URL into `rsvpUrl: "https://..."`
     const EVENTS = [
       {
         id: "january",
         month: "January",
-        title: "Cut, Paste, Manifest",
+        title: "Goals & Glue Sticks",
         bg: "#94144e", // Pink-Cranberry
         ink: "#fbf6ec",
         when: "Saturday, Jan 16, 2027 · 2:00–5:00 PM (tentative)",
         where: AT_HOME,
         bring: "Old magazines if you have them (optional—supplies & snacks provided).",
         know: "Free · Drop in for 30 minutes or stay the whole time.",
-        summary: "Vision boards, magazines, poster boards, and snacks.",
+        summary: "Set the mood for 2027 with New Year’s crafts and snacks.",
         description:
-          "Kick off the year by mapping out your goals, trips, and vibes on a vision board. Magazines, poster boards, scissors, glue sticks, and snacks will be waiting—drop in whenever you can.",
+          "Kick off the new year with a cozy, creative afternoon of arts and crafts. Whether you want to build a vision board, design a 2027 bingo card, make a punch card, or just write out your goals for the year, come set the mood however you like. Poster boards, magazines, scissors, glue sticks, markers, and snacks will be waiting—drop in for 30 minutes or stay the whole time.",
         rsvpUrl: ""
       },
       {
@@ -629,13 +628,13 @@
         know: "Free · Sizing-inclusive (no clothes required). Leftovers donated.",
         summary: "Swap accessories, bags, jewelry, home goods, and beauty finds.",
         description:
-          "Give the things you never reach for a second life. Bring a few gently loved accessories, bags, jewelry, home goods, or beauty finds to swap and browse.",
+          "Give the things you never reach for a second life. Bring a few gently loved accessories, bags, jewelry, home goods, or beauty finds (sizing-inclusive—no clothes required!) to swap and browse. Zero pressure to bring a ton; even two or three items works great. Anything unclaimed at the end gets donated locally.",
         rsvpUrl: ""
       },
       {
         id: "march",
         month: "March",
-        title: "Miranda’s Birthday Tour",
+        title: "Miranda’s Birthday Extravaganza",
         bg: "#e96fba", // Pulse Pink
         ink: "#0b131b",
         when: "Saturday, Mar 27, 2027 · Time TBD",
@@ -644,22 +643,22 @@
         know: "Something fun is in the works—full plan coming soon.",
         summary: "Starting my new year off right—something fun is in the works!",
         description:
-          "I want to start my new year off right with a fun birthday hang. I haven’t locked in the exact itinerary yet, so check back soon for the full plan!",
+          "Come celebrate starting a new trip around the sun! The exact itinerary is still in the works, so check back soon for the full plan.",
         rsvpUrl: ""
       },
       {
         id: "april",
         month: "April",
-        title: "The Great Pasta Bar",
+        title: "Pasta Bar",
         bg: "#8a7b23", // Mossy Olive / Chartreuse
         ink: "#fbf6ec",
         when: "Saturday, Apr 17, 2027 · 5:30–8:00 PM (tentative)",
         where: AT_HOME,
         bring: "A jar (or homemade batch) of sauce or favorite topping + leftover container.",
         know: "Pasta shapes (including gluten-free & dairy-free) provided.",
-        summary: "I make the pasta shapes; you bring a sauce or topping to share.",
+        summary: "Everyone brings their favorite pasta sauce or topping. Actual pasta provided.",
         description:
-          "I’ll make big pots of a few different pasta shapes; everyone else brings a jar (or homemade batch) of your favorite sauce or topping. Mix and match your own bowl and pack up leftovers to take home.",
+          "Come hungry and leave with leftovers. Everyone brings a jar (or homemade batch) of their favorite pasta sauce or topping to share, and plenty of pasta shapes (including gluten-free and dairy-free options) will be provided. Mix and match your own bowl, try a few combinations, and bring a container if you want to pack up extra to take home.",
         rsvpUrl: ""
       },
       {
@@ -672,9 +671,9 @@
         where: "Local roller rink, Nashville (indoors)",
         bring: "Long socks if you’re renting skates.",
         know: "Skate rental paid at the door · Totally fine to just hang rinkside.",
-        summary: "Strictly roller skating, zero sweat, zero prep.",
+        summary: "Old-school skating rink night. Lace up or hang out rinkside.",
         description:
-          "Strictly roller skating, zero sweat, zero prep. Rent a pair of skates for an hour or just hang out rinkside and catch up.",
+          "An old-school roller skating rink night—nostalgia guaranteed. Rent a pair of skates and hit the floor for a few laps, or just hang out rinkside and catch up. Bring long socks if you’re renting skates!",
         rsvpUrl: ""
       },
       {
@@ -687,9 +686,9 @@
         where: AT_HOME,
         bring: "One book you’ve already read and loved to swap.",
         know: "Free · No assigned reading, no homework, all genres welcome.",
-        summary: "Bring a book you loved, give a 2-minute pitch, swap reads.",
+        summary: "Bring a book you loved, give a 2-minute pitch, and swap reads.",
         description:
-          "Bring a book you’ve already read and loved, give a quick two-minute pitch on why someone else should read it, and walk away with a brand-new read. Forget a book? Come anyway and leave with a rec list.",
+          "No assigned reading, no homework, and no pressure. Bring one book you’ve already read and loved, give a quick two-minute pitch on why someone else should pick it up, and walk away with a brand-new read. Any genre counts—and if you forget a book, come anyway and leave with a great recommendation list.",
         rsvpUrl: ""
       },
       {
@@ -700,11 +699,11 @@
         ink: "#0b131b",
         when: "Saturday, Jul 17, 2027 · 6:00–9:30 PM (tentative)",
         where: AT_HOME,
-        bring: "A quick-to-teach board or card game if you have a favorite (optional).",
+        bring: "A favorite board or card game to share (optional).",
         know: "Free · Indoors in the AC. Drop in for a single round or stay all night.",
         summary: "Board and card games indoors in the AC.",
         description:
-          "Beat the July heat indoors with the AC cranked up. No puzzles, no fluff—just fun board and card games with quick, easy-to-learn tables so you can jump in for a single round or stay all night.",
+          "Beat the July heat indoors with the AC cranked up. No puzzles, no fluff—we’ll play a variety of board and card games together as a group so you can jump in for a single round or stay all night. Feel free to bring a favorite game to share!",
         rsvpUrl: ""
       },
       {
@@ -717,9 +716,9 @@
         where: AT_HOME,
         bring: "A lawn chair or blanket (and bug spray if you like).",
         know: "Free · Movie pick posted closer to August. Rain backup: indoors.",
-        summary: "Outdoor projector movie night in the backyard.",
+        summary: "Outdoor projector movie night and a bonfire in the backyard.",
         description:
-          "Outdoor projector movie night in the yard. Bring a lawn chair or blanket, drop in for half the movie, and enjoy a cozy end-of-summer hang.",
+          "Settle in for a cozy end-of-summer backyard hangout with an outdoor projector movie and a bonfire. Bring a lawn chair or blanket (and bug spray if you like), grab a seat by the fire, and drop in for half the movie or stay until the credits roll.",
         rsvpUrl: ""
       },
       {
@@ -730,11 +729,11 @@
         ink: "#fbf6ec",
         when: "Saturday, Sep 18, 2027 · 3:00–6:30 PM (tentative)",
         where: AT_HOME,
-        bring: "Just yourself (and any yard game you want to throw in).",
-        know: "Free · Game-centric, no beer required. Teams paired on the spot.",
-        summary: "Cornhole, flip cup, quarters, pong & tailgate games.",
+        bring: "A partner & a team name (or come solo and we’ll pair you up!).",
+        know: "Free · Game-centric, no beer required.",
+        summary: "Pick a partner and participate in the Ultimate Tournament of Champions.",
         description:
-          "Partner up for a silly, low-stakes tournament—cornhole, flip cup, quarters, pong, and classic tailgate games (no beer required!). Jump in for a round or cheer from the sidelines.",
+          "Pick a partner and participate in the Ultimate Tournament of Champions—a silly, low-stakes backyard showdown featuring Cornhole, Flip Cup, Beer (optional) Pong, and other classic tailgate games (no beer required!). We’ll need teams and team names, so start brainstorming now, or show up solo and we’ll pair you up on the spot.",
         rsvpUrl: ""
       },
       {
@@ -745,11 +744,11 @@
         ink: "#fbf6ec",
         when: "Saturday, Oct 16, 2027 · 1:00–3:30 PM (tentative)",
         where: "Local park pavilion (exact park TBD)",
-        bring: "A small pumpkin to decorate (paint, markers & stickers provided).",
+        bring: "Your own pumpkin (paint, markers & stickers provided).",
         know: "Kid-friendly · Mess-free, no carving required.",
         summary: "Fall afternoon decorating pumpkins at the park.",
         description:
-          "A festive fall afternoon decorating pumpkins with paint, markers, and stickers—super low-effort, mess-free, and kid-friendly.",
+          "A festive, low-effort fall afternoon at the park decorating pumpkins with paint, markers, and stickers. No carving mess required—all decorating supplies will be provided, just bring your own pumpkin. Super easy and kid-friendly.",
         rsvpUrl: ""
       },
       {
@@ -761,10 +760,10 @@
         when: "Saturday, Nov 20, 2027 · 10:30 AM–1:30 PM (tentative)",
         where: "Walkable local neighborhood (route TBD)",
         bring: "Comfy shoes and a tote bag if you plan to shop.",
-        know: "Zero pressure to buy anything—coffee & window shopping encouraged.",
+        know: "Zero pressure to buy anything—window shopping is encouraged.",
         summary: "Early holiday shopping at local boutiques.",
         description:
-          "Knock out early holiday shopping before the December chaos hits. Join us for coffee at the start, catch up mid-route, or meet us at the final boutique stop.",
+          "Knock out early holiday shopping before the December chaos hits. I’ll curate a list of local shops, map out the route, and share estimated stop times so you can join wherever and whenever works for you. If you have a favorite local spot you want included, let me know! Zero pressure to buy anything; window shopping is encouraged.",
         rsvpUrl: ""
       },
       {
@@ -775,11 +774,11 @@
         ink: "#0b131b",
         when: "Saturday, Dec 11, 2027 · 2:00–5:00 PM (tentative)",
         where: AT_HOME,
-        bring: "Optional: a batch of cookies if you want to join the swap.",
-        know: "Free · Frosting, blank cookies & takeout tins provided.",
-        summary: "Decorate sugar cookies and optional batch swap.",
+        bring: "A batch of cookies for the swap.",
+        know: "Sugar cookies, frosting, sprinkles & takeout tins provided.",
+        summary: "Cookie swap and sugar cookie decorating.",
         description:
-          "The ultimate festive wind-down. Drop by to decorate a couple of sugar cookies, swap a batch if you want to bake, and head home with a tin of treats before everyone scatters for the holidays.",
+          "Bring a batch of cookies for the cookie swap, and we’ll have sugar cookies, frosting, and sprinkles ready to decorate together. Trade a few favorites, decorate a couple of cookies, and head home with a tin full of treats before everyone scatters for the holidays.",
         rsvpUrl: ""
       }
     ];
@@ -796,9 +795,9 @@
         bring: "Your dog (if leashed & friendly) or just yourself!",
         know: "Separate from February’s Closet Refresh. Join for any single stop.",
         summary:
-          "Pet store stops, a walk, a drive, and park time. Open to anyone who wants to join any stop for my fluffy sweet dog.",
+          "Pet store stops, a walk, a drive, and park time for my fluffy sweet dog.",
         description:
-          "Turning 10 is a big milestone, so I’m spoiling Molly all day with her favorite things: hitting a couple of pet stores, going for a walk, taking a drive, and hanging out at the park. Come join for any stop you want if you love my fluffy sweet dog!",
+          "Turning 10 is a big milestone, so Molly is getting spoiled all day with her favorite things: a couple of pet store stops, a walk, a scenic drive, and plenty of park time. Completely separate from February’s Closet Refresh—come join for any single stop if you love a fluffy sweet Golden Retriever!",
         rsvpUrl: ""
       }
     ];
@@ -834,7 +833,6 @@
               <div class="event-name-front">${ev.title}</div>
             </div>
             <div class="card-face card-back">
-              <div class="back-title">${ev.title}</div>
               <div class="back-desc">${ev.summary}</div>
               <button type="button" class="card-cta" data-id="${ev.id}" style="--btn-bg: ${ev.bg}; --btn-ink: ${ev.ink};">See Details &amp; RSVP</button>
             </div>
